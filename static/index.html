@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsideCut Studio — Open Source Shorts Maker</title>
+<style>
+:root{--bg:#050507;--panel:#101014;--panel2:#17171d;--line:#26262f;--text:#f4f4f6;--muted:#a1a1ad;
+--accent:#ffd34d;--accent2:#39c6ff;--on-accent:#171205;--radius:18px;
+--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Consolas,monospace}
+html[data-theme="light"]{--bg:#f6f6f8;--panel:#ffffff;--panel2:#f0f0f4;--line:#e2e2ea;--text:#141419;--muted:#5c5c68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
+header{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:50%;border:3px solid var(--accent);display:grid;place-items:center}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent2);display:block}
+header b{font-size:18px}header span{color:var(--muted);font-size:13px}
+header button{margin-left:auto}
+button,select,input,textarea{font:inherit;color:var(--text)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 14px}
+button:hover{border-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.02em}
+.eyebrow{font-family:var(--mono);letter-spacing:.18em;font-size:12px;color:var(--muted)}
+.sub{color:var(--muted);max-width:640px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:17px}.hint{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:150px;line-height:1.55;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{border-radius:999px;font-size:13px;padding:7px 12px}
+.stats{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+.generate{width:100%;background:var(--accent);color:var(--on-accent);border:0;font-weight:800;
+font-size:16px;padding:15px;border-radius:14px;margin-top:20px}
+.generate:disabled{opacity:.55;cursor:wait}
+.bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+border-radius:99px;animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:65%}}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);
+border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55;max-height:260px;overflow:auto}
+.phone{aspect-ratio:9/16;max-width:300px;margin:0 auto;background:#0a0f1e;border:1px solid var(--line);
+border-radius:34px;display:grid;place-items:center;text-align:center;padding:24px;color:#dbe7ff;overflow:hidden}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px}
+.phone .ring{width:72px;height:72px;border-radius:50%;border:6px solid var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+.phone .ring i{width:26px;height:26px;border-radius:50%;background:var(--accent2);display:block}
+a.dl{display:none;text-align:center;background:var(--accent2);color:#04141d;font-weight:800;
+text-decoration:none;padding:13px;border-radius:14px;margin-top:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i></div>
+  <div><b>InsideCut</b> <span>Studio · Open Source</span></div>
+  <button id="theme" type="button">Light theme</button>
+</header>
+<main>
+  <div class="eyebrow">WHAT HAPPENS INSIDE?</div>
+  <h1>One script in.<br>One Short out.</h1>
+  <p class="sub">Voice, word-synced captions, 2D/3D animation, music and metadata —
+  rendered locally on your computer. Free and open source.</p>
+
+  <div class="grid">
+    <div>
+      <section class="panel">
+        <h2>01 · Script</h2><div class="hint">One line = one beat.</div>
+        <label for="topic">Topic / title</label>
+        <input id="topic" value="Inside a Bird-Hit Jet Engine">
+        <label for="headline">Opening headline (use | for a second line)</label>
+        <input id="headline" value="A BIRD HIT|THE ENGINE">
+        <label for="script">Narration script</label>
+        <textarea id="script">What happens when a bird hits a jet engine?
+The fan spins eighty times every single second.
+A small bird gets thrown out through the bypass.
+But a four-kilo goose can bend titanium blades.
+The engine is built to shut down safely, not to keep flying.
+One engine out, and the plane still lands. One, or both?</textarea>
+        <div class="stats" id="stats"></div>
+        <div class="chips">
+          <button type="button" data-sample="engine">Jet engine</button>
+          <button type="button" data-sample="cooker">Pressure cooker</button>
+          <button type="button" data-sample="rocket">Rocket</button>
+          <button type="button" data-sample="kinetic">2D kinetic</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>02 · Voice &amp; animation</h2><div class="hint">Use an AI voice, or your own recording.</div>
+        <div class="row">
+          <div><label for="voicemode">Voice source</label>
+            <select id="voicemode">
+              <option value="ai">AI voice</option>
+              <option value="upload">My own voice (upload / record)</option>
+            </select></div>
+          <div><label for="style">Animation style</label><select id="style"></select></div>
+        </div>
+        <div id="aibox"><label for="voice">AI voice</label><select id="voice"></select>
+          <div class="hint" style="margin-top:6px">Kokoro/Piper voices run offline and need model files in
+          <code>models/</code> (see README). Edge voices need internet, no key.</div></div>
+        <div id="uploadbox" style="display:none">
+          <label>Your recording</label>
+          <div class="chips">
+            <button type="button" id="record">● Record</button>
+            <button type="button" id="pick">Upload audio file</button>
+            <input type="file" id="file" accept="audio/*" hidden>
+          </div>
+          <div class="hint" id="voicename" style="margin-top:8px">No recording yet. Read the script above, then stop.</div>
+        </div>
+        <div class="row">
+          <div><label for="width">Render width</label>
+            <select id="width"><option value="1080">1080 × 1920 (full)</option>
+            <option value="720">720 × 1280 (faster)</option></select></div>
+          <div><label for="bgm">Music &amp; sound effects</label>
+            <select id="bgm"><option value="1">On</option><option value="0">Off</option></select></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>03 · Render</h2><div class="hint">Everything runs on this computer.</div>
+        <button class="generate" id="generate" type="button">Generate Short</button>
+        <div class="bar" id="bar"><i></i></div>
+        <pre id="log" style="margin-top:14px">Ready.</pre>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <h2>Preview</h2><div class="hint">9 : 16</div>
+        <div class="phone" id="phone" style="margin-top:14px">
+          <div><div class="ring"><i></i></div><b>Your Short appears here</b>
+          <p style="color:#93a7c9;font-size:14px;line-height:1.5">Write a script, pick a voice,
+          and generate. The render lands in this frame.</p></div>
+        </div>
+        <a class="dl" id="download" download>Download MP4</a>
+      </section>
+      <section class="panel">
+        <h2>Title, description &amp; hashtags</h2>
+        <pre id="meta">Metadata appears here after generation.</pre>
+        <button type="button" id="copy" style="width:100%">Copy metadata</button>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>InsideCut Studio — open-source basic maker · MIT License · Videos include a small watermark</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLES={
+engine:{topic:"Inside a Bird-Hit Jet Engine",headline:"A BIRD HIT|THE ENGINE",style:"3d-engine",
+script:"What happens when a bird hits a jet engine?\nThe fan spins eighty times every single second.\nA small bird gets thrown out through the bypass.\nBut a four-kilo goose can bend titanium blades.\nThe engine is built to shut down safely, not to keep flying.\nOne engine out, and the plane still lands. One, or both?"},
+cooker:{topic:"300 Kilos Inside Your Cooker",headline:"300 KILOS|ON THE LID",style:"3d-cooker",
+script:"Stop. Do not open that cooker yet.\nInside, steam is pushing the lid with nearly three hundred kilos of force.\nThe whistle is not noise. It is a safety valve saving your kitchen.\nOne blocked vent, and pressure has nowhere to go.\nThat is why the gasket fails first, by design.\nSo tell me, do you count whistles, or minutes?"},
+rocket:{topic:"Inside a Rocket Engine",headline:"INSIDE A|ROCKET",style:"3d-rocket",
+script:"Inside a rocket engine, it is hotter than the surface of the Sun.\nFuel and oxygen meet, and explode in a controlled storm.\nThe nozzle turns that fire into speed.\nEvery second, tons of gas escape faster than a bullet.\nOne crack in the wall, and the whole machine is gone.\nSo how does metal survive fire hotter than the Sun?"},
+kinetic:{topic:"Why the Sky Is Blue",headline:"WHY IS THE|SKY BLUE?",style:"2d-hyper",
+script:"Sunlight looks white, but it is hiding every colour.\nAir molecules scatter blue light in every direction.\nRed light mostly passes straight through.\nThat scattered blue is what reaches your eyes.\nAt sunset, blue is scattered away, and only red remains.\nSame sky. Different angle. Different colour."}};
+let voiceFile=null, recorder=null, chunks=[];
+
+function stats(){const w=$('script').value.trim().split(/\s+/).filter(Boolean).length;
+  const lines=$('script').value.split('\n').filter(l=>l.trim()).length;
+  $('stats').textContent=`${w} words · ${lines} beats · ~${Math.max(1,Math.round(w/2.6))}s spoken`;}
+$('script').addEventListener('input',stats);stats();
+
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{const s=SAMPLES[b.dataset.sample];
+  $('topic').value=s.topic;$('headline').value=s.headline;$('script').value=s.script;$('style').value=s.style;stats();});
+
+$('theme').onclick=()=>{const h=document.documentElement;
+  const next=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=next;
+  $('theme').textContent=next==='dark'?'Light theme':'Dark theme';};
+
+$('voicemode').onchange=()=>{const up=$('voicemode').value==='upload';
+  $('aibox').style.display=up?'none':'block';$('uploadbox').style.display=up?'block':'none';};
+
+fetch('/api/options').then(r=>r.json()).then(o=>{
+  $('voice').innerHTML=o.voices.map(v=>`<option value="${v.id}">${v.label}</option>`).join('');
+  $('voice').value='en-IN-PrabhatNeural';
+  $('style').innerHTML=o.styles.map(s=>`<option value="${s.id}">${s.label}</option>`).join('');
+}).catch(()=>{$('log').textContent='Could not load voices. Is the local server running?';});
+
+async function uploadVoice(blob,name){
+  const data=await new Promise(r=>{const fr=new FileReader();
+    fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob);});
+  const res=await (await fetch('/api/upload-voice',{method:'POST',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({data,name})})).json();
+  if(res.error)throw new Error(res.error);
+  voiceFile=res.voice_file;$('voicename').textContent=`Ready: ${res.name} (${res.kb} KB)`;}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;
+  try{await uploadVoice(f,f.name);}catch(e){$('voicename').textContent=e.message;}};
+$('record').onclick=async()=>{
+  if(recorder&&recorder.state==='recording'){recorder.stop();$('record').textContent='● Record';return;}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recorder=new MediaRecorder(stream);chunks=[];
+    recorder.ondataavailable=e=>chunks.push(e.data);
+    recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());
+      try{await uploadVoice(new Blob(chunks,{type:recorder.mimeType}),'my-voice.webm');}
+      catch(e){$('voicename').textContent=e.message;}};
+    recorder.start();$('record').textContent='■ Stop';$('voicename').textContent='Recording… read the script.';
+  }catch(e){$('voicename').textContent='Microphone was not allowed. Upload an audio file instead.';}};
+
+$('copy').onclick=()=>navigator.clipboard.writeText($('meta').textContent);
+
+$('generate').onclick=async()=>{
+  const mode=$('voicemode').value;
+  if(mode==='upload'&&!voiceFile){$('log').textContent='Record or upload your voice first.';return;}
+  $('generate').disabled=true;$('bar').style.display='block';$('log').textContent='Starting…';
+  const job={topic:$('topic').value,headline:$('headline').value.replace('|','\n'),
+    script:$('script').value,style:$('style').value,voice:$('voice').value,
+    voice_mode:mode,voice_file:voiceFile,bgm:$('bgm').value==='1',
+    width:+$('width').value,fps:24,hud:[]};
+  try{
+    const {job:jid,error}=await (await fetch('/api/generate',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(job)})).json();
+    if(error)throw new Error(error);
+    while(true){await new Promise(r=>setTimeout(r,1500));
+      const s=await (await fetch('/api/status/'+jid)).json();
+      $('log').textContent=(s.log||[]).join('\n')||'Working…';$('log').scrollTop=1e9;
+      if(s.status==='done'){const r=s.result;
+        $('phone').innerHTML=`<video controls autoplay loop src="/output/${r.video}"></video>`;
+        const dl=$('download');dl.href='/output/'+r.video;dl.style.display='block';
+        $('meta').textContent=r.metadata.title+'\n\n'+r.metadata.description+
+          '\n\nPinned comment: '+r.metadata.pinned_comment;break;}
+      if(s.status==='error')throw new Error(s.error||'Generation failed');}
+  }catch(e){$('log').textContent+='\n\nError: '+e.message;}
+  $('generate').disabled=false;$('bar').style.display='none';};
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')$('generate').click();});
+</script>
+</body>
+</html>
