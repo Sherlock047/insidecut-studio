@@ -1,0 +1,14 @@
+{
+  "topic": "Inside a Bird-Hit Jet Engine",
+  "headline": "A BIRD HIT\nTHE ENGINE",
+  "style": "3d-engine",
+  "voice": "en-IN-PrabhatNeural",
+  "bgm": true,
+  "width": 1080,
+  "fps": 24,
+  "script": "What happens when a bird hits a jet engine?\nThe fan spins eighty times every single second.\nA small bird gets thrown out through the bypass.\nBut a four-kilo goose can bend titanium blades.\nThe engine is built to shut down safely, not to keep flying.\nOne engine out, and the plane still lands. One, or both?",
+  "hud": [
+    {"at": 0.3, "value": "5000", "unit": "RPM FAN"},
+    {"at": 0.55, "value": "4 KG", "unit": "GOOSE WEIGHT", "color": "#ff5a4d"}
+  ]
+}
