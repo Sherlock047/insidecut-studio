@@ -1,0 +1,12 @@
+{
+  "name": "insidecut-studio",
+  "version": "0.1.0",
+  "description": "Open-source basic maker for animated YouTube Shorts: script to voice, word-synced captions, 2D/3D animation and a 1080x1920 MP4.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0",
+    "three": "^0.187.0"
+  }
+}
